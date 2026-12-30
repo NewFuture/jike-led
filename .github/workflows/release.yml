@@ -464,4 +464,13 @@ jobs:
 
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait for artifact visibility
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Retry deployment to GitHub Pages
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
